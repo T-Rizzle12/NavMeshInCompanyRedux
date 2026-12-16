@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.1 - 2026-12-16
+Fixed a bug where the mod would override meshes that were not apart of the environment on the Company Moon.
+
 ## 1.4.0 - 2026-10-30
 Improved support for Custom Agent IDs from NavMeshLib.
 

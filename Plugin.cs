@@ -21,7 +21,7 @@ namespace NavMeshInCompanyRedux
     {
         public const string PLUGIN_GUID = "T-Rizzle.NavMeshInCompanyRedux";
         public const string PLUGIN_NAME = "NavMeshInCompanyRedux";
-        public const string PLUGIN_VERSION = "1.4.0";
+        public const string PLUGIN_VERSION = "1.4.1";
     }
 
     [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
@@ -112,7 +112,8 @@ namespace NavMeshInCompanyRedux
                     {
                         // Sanity check for null, just in case.
                         GameObject gameObject = sceneObjects[i];
-                        if (gameObject != null)
+                        if (gameObject != null 
+                            && gameObject.name.Equals("Environment", StringComparison.InvariantCultureIgnoreCase)) // Make sure we are only editing the Environment object, as that is where all the meshes we want to replace are located.
                         {
                             // Get all MeshFilters in the root object and its children, including inactive ones.
                             MeshFilter[] meshFilters = gameObject.GetComponentsInChildren<MeshFilter>(includeInactive: true);
